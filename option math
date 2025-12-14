@@ -1,0 +1,126 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfect Maths Practice</title>
+
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f6f9; color: #333; }
+    header { background: linear-gradient(135deg, #1976d2, #0d47a1); color: white; padding: 40px 20px; text-align: center; }
+    header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    nav { display: flex; justify-content: center; background: #222; padding: 10px; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    nav a:hover { color: #1976d2; }
+    section { padding: 40px 20px; max-width: 1100px; margin: auto; }
+    .card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .game { background: #e3f2fd; border-left: 6px solid #1976d2; transition: transform 0.3s; }
+    .game.correct { background: #c8e6c9; transform: scale(1.05); }
+    .game.wrong { background: #ffcdd2; transform: scale(1.05); }
+    button { background: #1976d2; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+    button:hover { background: #0d47a1; }
+    footer { text-align: center; padding: 20px; background: #222; color: white; }
+    .quiz-container { margin-top: 20px; }
+    .quiz-question { font-weight: bold; }
+    .scoreboard { margin-top: 20px; padding: 15px; background: #e1f5fe; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Perfect Maths Practice ✨</h1>
+    <p>Practice Daily • Improve Skills • Gain Confidence</p>
+  </header>
+
+  <nav>
+    <a href="#practice">Practice</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <section id="practice">
+    <h2>Common Maths Practice</h2>
+    <div class="card">
+      <p><strong>Addition:</strong> 5 + 3 = ?, 12 + 8 = ?</p>
+      <p><strong>Subtraction:</strong> 10 − 4 = ?, 25 − 9 = ?</p>
+      <p><strong>Multiplication:</strong> 6 × 4 = ?, 9 × 7 = ?</p>
+      <p><strong>Division:</strong> 12 ÷ 3 = ?, 45 ÷ 5 = ?</p>
+      <p><strong>Word Problem:</strong> A pen costs 5 cedis. How much for 6 pens?</p>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Interactive Quiz 🧮</h2>
+    <div class="quiz-container">
+      <div class="card game" id="levelContainer">
+        <h3>Level: <span id="level">1</span></h3>
+        <p class="quiz-question" id="questionText">Loading question...</p>
+        <input type="text" id="answerInput" placeholder="Enter your answer" />
+        <button onclick="submitAnswer()">Submit</button>
+      </div>
+
+      <div class="scoreboard">
+        <h3>Scoreboard</h3>
+        <p>Score: <span id="score">0</span></p>
+        <p>Progress: <span id="progress">0</span>%</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Perfect Maths Practice</h2>
+    <div class="card">
+      <p>
+        Perfect Maths Practice is designed to help learners understand and
+        practice mathematics step by step.
+      </p>
+      <p><strong>Created by:</strong> Wilfred Kwame Nkrumah</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Perfect Maths Practice | Created by Wilfred Kwame Nkrumah</p>
+  </footer>
+
+  <script>
+    let questions = [
+      { q: '5 + 3 = ?', a: '8' },
+      { q: '10 − 4 = ?', a: '6' },
+      { q: '6 × 2 = ?', a: '12' },
+      { q: '12 ÷ 4 = ?', a: '3' },
+      { q: '20 − 7 = ?', a: '13' }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      if (currentQuestion >= questions.length) {
+        alert('Quiz completed!');
+        return;
+      }
+      document.getElementById('questionText').innerText = questions[currentQuestion].q;
+      document.getElementById('level').innerText = currentQuestion + 1;
+    }
+
+    function submitAnswer() {
+      let answer = document.getElementById('answerInput').value.trim();
+      if (answer === questions[currentQuestion].a) {
+        score += 10;
+        alert('Correct!');
+      } else {
+        alert('Wrong! Correct answer is ' + questions[currentQuestion].a);
+      }
+      currentQuestion++;
+      document.getElementById('score').innerText = score;
+      document.getElementById('progress').innerText = Math.floor((currentQuestion / questions.length) * 100);
+      document.getElementById('answerInput').value = '';
+      loadQuestion();
+    }
+
+    window.onload = loadQuestion;
+  </script>
+
+</body>
+</html>
